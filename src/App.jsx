@@ -1,27 +1,26 @@
-import { useState } from "react";
 import Interruttore from "./components/Interruttore"
+
+import { useContext } from "react";
+import LampadinaContext from "./contexts/LampadinaContext";
 
 function App() {
 
-	const [accesa, setAccesa] = useState(false);
-
-	// function gestisciInterruttore() {
-	// }
+	const datiGlobali = useContext(LampadinaContext);
+	console.log("Context: ", datiGlobali);
 
 	function gestisciPulsante() {
 		console.log("Qualcuno ha cliccato sull'interrutore");
-		setAccesa(!accesa);
 	}
 
 	return (
 		<div>
-			<h2>Lampadina: {accesa ? "💡 Accesa" : "⚫ Spenta"}</h2>
+			<h2>Lampadina: {datiGlobali.isAccesa ? "💡 Accesa" : "⚫ Spenta"}</h2>
 
 			{/* <button onClick={gestisciInterruttore}>
 				Clicca per {accesa ? "spegnere" : "accendere"}
 			</button> */}
 
-			<Interruttore stato={accesa} onPress={gestisciPulsante} />
+			<Interruttore stato={datiGlobali.isAccesa} onPress={gestisciPulsante} />
 		</div>
 	)
 }

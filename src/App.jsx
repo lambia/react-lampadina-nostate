@@ -1,27 +1,19 @@
-import Interruttore from "./components/Interruttore"
-
 import { useContext } from "react";
 import LampadinaContext from "./contexts/LampadinaContext";
+import Lampadina from "./components/Lampadina";
 
 function App() {
 
-	const datiGlobali = useContext(LampadinaContext);
-	console.log("Context: ", datiGlobali);
-
-	function gestisciPulsante() {
-		console.log("Qualcuno ha cliccato sull'interrutore");
-	}
+	const datiDaCondividere = {
+		isAccesa: true,
+		lang: "it"
+	};
 
 	return (
-		<div>
-			<h2>Lampadina: {datiGlobali.isAccesa ? "💡 Accesa" : "⚫ Spenta"}</h2>
-
-			{/* <button onClick={gestisciInterruttore}>
-				Clicca per {accesa ? "spegnere" : "accendere"}
-			</button> */}
-
-			<Interruttore stato={datiGlobali.isAccesa} onPress={gestisciPulsante} />
-		</div>
+		<LampadinaContext.Provider value={datiDaCondividere}>
+			{/* Io qui mostro "Lampadina", ma se avete il router avrete <BrowserRouter> ecc.. */}
+			<Lampadina />
+		</LampadinaContext.Provider>
 	)
 }
 

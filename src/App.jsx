@@ -5,10 +5,13 @@ import { useState } from "react";
 function App() {
 
 	const [isAccesa, setIsAccesa] = useState(false);
+	const [colore, setColore] = useState("red");
 
 	const datiDaCondividere = {
 		isAccesa,
-		setIsAccesa
+		setIsAccesa,
+		colore,
+		setColore,
 	};
 
 	return (

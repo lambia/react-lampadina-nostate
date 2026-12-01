@@ -5,11 +5,12 @@ import LampadinaContext from "../contexts/LampadinaContext";
 
 function Lampadina() {
 
-	const { isAccesa } = useContext(LampadinaContext);
+	const { isAccesa, colore } = useContext(LampadinaContext);
 
 	return (
 		<div>
 			<h2>Lampadina: {isAccesa ? "💡 Accesa" : "⚫ Spenta"}</h2>
+			{isAccesa && <h3 className={colore}>Colore {colore}</h3>}
 
 			<Interruttore />
 		</div>

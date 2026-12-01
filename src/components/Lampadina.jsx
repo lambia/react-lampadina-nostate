@@ -5,17 +5,13 @@ import LampadinaContext from "../contexts/LampadinaContext";
 
 function Lampadina() {
 
-	const { isAccesa, setIsAccesa } = useContext(LampadinaContext);
-
-	function gestisciPulsante() {
-		setIsAccesa(!isAccesa);
-	}
+	const { isAccesa } = useContext(LampadinaContext);
 
 	return (
 		<div>
 			<h2>Lampadina: {isAccesa ? "💡 Accesa" : "⚫ Spenta"}</h2>
 
-			<Interruttore stato={isAccesa} onPress={gestisciPulsante} />
+			<Interruttore />
 		</div>
 	)
 }

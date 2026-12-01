@@ -1,10 +1,17 @@
-function Interruttore(props) {
+import { useContext } from "react";
+import LampadinaContext from "../contexts/LampadinaContext";
 
-	const { stato, onPress } = props;
+function Interruttore() {
+
+	const { isAccesa, setIsAccesa } = useContext(LampadinaContext);
+
+	function gestisciPulsante() {
+		setIsAccesa(!isAccesa);
+	}
 
 	return (
-		<button onClick={onPress}>
-			Clicca per {stato ? "spegnere" : "accendere"}
+		<button onClick={gestisciPulsante}>
+			Clicca per {isAccesa ? "spegnere" : "accendere"}
 		</button>
 	);
 }

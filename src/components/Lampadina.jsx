@@ -1,11 +1,10 @@
 import Interruttore from "./Interruttore"
 
-import { useContext } from "react";
-import LampadinaContext from "../contexts/LampadinaContext";
+import { useLampadina } from "../contexts/LampadinaContext";
 
 function Lampadina() {
 
-	const { isAccesa, colore } = useContext(LampadinaContext);
+	const { isAccesa, colore } = useLampadina();
 
 	return (
 		<div>

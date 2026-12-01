@@ -1,9 +1,8 @@
-import { useContext } from "react";
-import LampadinaContext from "../contexts/LampadinaContext";
+import { useLampadina } from "../contexts/LampadinaContext";
 
 function Interruttore() {
 
-	const { isAccesa, setIsAccesa, colore, setColore } = useContext(LampadinaContext);
+	const { isAccesa, setIsAccesa, colore, setColore } = useLampadina();
 
 	function gestisciPulsante() {
 		setIsAccesa(!isAccesa);

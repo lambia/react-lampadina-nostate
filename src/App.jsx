@@ -1,12 +1,10 @@
-import { useContext } from "react";
 import LampadinaContext from "./contexts/LampadinaContext";
 import Lampadina from "./components/Lampadina";
 
 function App() {
 
 	const datiDaCondividere = {
-		isAccesa: true,
-		lang: "it"
+		isAccesa: true
 	};
 
 	return (

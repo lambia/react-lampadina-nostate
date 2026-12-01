@@ -15,3 +15,15 @@ body {
 }
 
 /* Fine CSS Generale *******************************************/
+
+.red {
+	background-color: red;
+}
+
+.yellow {
+	background-color: orange;
+}
+
+.green {
+	background-color: green;
+}

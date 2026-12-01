@@ -6,18 +6,19 @@ import LampadinaContext from "../contexts/LampadinaContext";
 function Lampadina() {
 
 	const datiGlobali = useContext(LampadinaContext);
-	console.log("Context: ", datiGlobali.isAccesa);
+
+	const isAccesa = datiGlobali.isAccesa;
+	const setIsAccesa = datiGlobali.setIsAccesa;
 
 	function gestisciPulsante() {
-		console.log("Qualcuno ha cliccato sull'interrutore");
-		datiGlobali.setIsAccesa(!datiGlobali.isAccesa);
+		setIsAccesa(!isAccesa);
 	}
 
 	return (
 		<div>
-			<h2>Lampadina: {datiGlobali.isAccesa ? "💡 Accesa" : "⚫ Spenta"}</h2>
+			<h2>Lampadina: {isAccesa ? "💡 Accesa" : "⚫ Spenta"}</h2>
 
-			<Interruttore stato={datiGlobali.isAccesa} onPress={gestisciPulsante} />
+			<Interruttore stato={isAccesa} onPress={gestisciPulsante} />
 		</div>
 	)
 }

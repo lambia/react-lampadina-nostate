@@ -5,10 +5,7 @@ import LampadinaContext from "../contexts/LampadinaContext";
 
 function Lampadina() {
 
-	const datiGlobali = useContext(LampadinaContext);
-
-	const isAccesa = datiGlobali.isAccesa;
-	const setIsAccesa = datiGlobali.setIsAccesa;
+	const { isAccesa, setIsAccesa } = useContext(LampadinaContext);
 
 	function gestisciPulsante() {
 		setIsAccesa(!isAccesa);

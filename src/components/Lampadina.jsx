@@ -6,10 +6,11 @@ import LampadinaContext from "../contexts/LampadinaContext";
 function Lampadina() {
 
 	const datiGlobali = useContext(LampadinaContext);
-	console.log("Context: ", datiGlobali);
+	console.log("Context: ", datiGlobali.isAccesa);
 
 	function gestisciPulsante() {
 		console.log("Qualcuno ha cliccato sull'interrutore");
+		datiGlobali.setIsAccesa(!datiGlobali.isAccesa);
 	}
 
 	return (

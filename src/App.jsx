@@ -1,10 +1,14 @@
 import LampadinaContext from "./contexts/LampadinaContext";
 import Lampadina from "./components/Lampadina";
+import { useState } from "react";
 
 function App() {
 
+	const [isAccesa, setIsAccesa] = useState(false);
+
 	const datiDaCondividere = {
-		isAccesa: true
+		isAccesa,
+		setIsAccesa
 	};
 
 	return (
